@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Glory | Activity 8</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="main-header">
+    <div class="brand">
+        <h1>GLORY <span>MONITOR</span></h1>
+        <p>ESP32 SENSOR MONITORING SYSTEM</p>
+    </div>
+
+    <div class="connection disconnected" id="connection">
+        <span class="connection-dot"></span>
+        <span id="connectionText">Connecting...</span>
+    </div>
+</header>
+
+<nav class="navigation">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#sensors">Sensors</a>
+    <a href="#ledControl">LED Control</a>
+    <a href="#history">History</a>
+    <a href="#alertSettings">Alert Settings</a>
+</nav>
+
+<main class="container">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">SYSTEM OVERVIEW</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <span class="status-label" id="systemConnection">
+                Connecting
+            </span>
+        </div>
+
+        <div class="overview-grid">
+
+            <div class="overview-card">
+                <div class="card-icon">🌡️</div>
+                <p>Temperature</p>
+                <h2 id="temperatureValue">--<small>°C</small></h2>
+                <span>Latest DHT11 reading</span>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">💧</div>
+                <p>Humidity</p>
+                <h2 id="humidityValue">--<small>%</small></h2>
+                <span>Latest DHT11 reading</span>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">🚶</div>
+                <p>Motion Status</p>
+                <h2 id="motionValue">CLEAR</h2>
+                <span id="motionDescription">No movement detected</span>
+            </div>
+
+            <div class="overview-card">
+                <div class="card-icon">📡</div>
+                <p>Sensor Connection</p>
+                <h2 class="small-value" id="sensorConnection">
+                    Waiting
+                </h2>
+                <span id="lastUpdate">No data received</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SENSORS -->
+    <section id="sensors" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">LIVE MONITORING</p>
+                <h2>Sensor Monitoring</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>DHT11 Temperature and Humidity</h3>
+                <span class="live-indicator">LIVE DATA</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="sensorChart"></canvas>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>Recent Sensor Records</h3>
+
+                <button class="secondary-btn" id="refreshBtn">
+                    Refresh Data
+                </button>
+            </div>
+
+            <p class="record-count">
+                Total Records:
+                <strong id="historyCount">0</strong>
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Temperature</th>
+                            <th>Humidity</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dataRows">
+                        <tr>
+                            <td colspan="4">Loading sensor data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LED CONTROL -->
+    <section id="ledControl" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">DEVICE MANAGEMENT</p>
+                <h2>LED Control</h2>
+            </div>
+        </div>
+
+        <div class="led-grid">
+
+            <div class="panel led-card">
+                <div class="led-icon">💡</div>
+                <h3>LED 1</h3>
+
+                <p class="led-status">
+                    Status:
+                    <strong id="led1Status">OFF</strong>
+                </p>
+
+                <div class="button-group">
+                    <button class="on-btn" id="led1On">
+                        TURN ON
+                    </button>
+
+                    <button class="off-btn" id="led1Off">
+                        TURN OFF
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel led-card">
+                <div class="led-icon">💡</div>
+                <h3>LED 2</h3>
+
+                <p class="led-status">
+                    Status:
+                    <strong id="led2Status">OFF</strong>
+                </p>
+
+                <div class="button-group">
+                    <button class="on-btn" id="led2On">
+                        TURN ON
+                    </button>
+
+                    <button class="off-btn" id="led2Off">
+                        TURN OFF
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HISTORY -->
+    <section id="history" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">DATA ARCHIVE</p>
+                <h2>Sensor History</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="history-controls">
+                <div class="date-control">
+                    <label for="historyDate">Select Date</label>
+                    <input type="date" id="historyDate">
+                </div>
+
+                <button class="primary-btn" id="showHistoryBtn">
+                    Show History
+                </button>
+
+                <button class="secondary-btn" id="showAllBtn">
+                    Show All
+                </button>
+            </div>
+
+            <p class="record-count">
+                Total Records:
+                <strong id="historyCountTop">0</strong>
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Temperature</th>
+                            <th>Humidity</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyRows">
+                        <tr>
+                            <td colspan="4">No records available.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ACTIVITY 8 ALERT SETTINGS -->
+    <section id="alertSettings" class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">ACTIVITY 8</p>
+                <h2>Email Alert Settings</h2>
+            </div>
+
+            <span class="status-label">CONFIGURATION</span>
+        </div>
+
+        <div class="panel settings-panel">
+
+            <div class="panel-heading">
+                <h3>Temperature Thresholds</h3>
+                <span class="settings-icon">🌡️</span>
+            </div>
+
+            <p class="settings-description">
+                Set the minimum and maximum temperature limits.
+                An email alert will be sent when the temperature
+                goes outside these limits.
+            </p>
+
+            <div class="settings-grid">
+
+                <div class="form-group">
+                    <label for="temperatureLow">
+                        Temperature LOW (°C)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="temperatureLow"
+                        value="18"
+                        step="0.1"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="temperatureHigh">
+                        Temperature HIGH (°C)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="temperatureHigh"
+                        value="35"
+                        step="0.1"
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <div class="panel-heading">
+                <h3>Humidity Thresholds</h3>
+                <span class="settings-icon">💧</span>
+            </div>
+
+            <p class="settings-description">
+                Set the minimum and maximum humidity limits.
+                An email alert will be sent when humidity
+                goes outside these limits.
+            </p>
+
+            <div class="settings-grid">
+
+                <div class="form-group">
+                    <label for="humidityLow">
+                        Humidity LOW (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="humidityLow"
+                        value="30"
+                        min="0"
+                        max="100"
+                        step="1"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="humidityHigh">
+                        Humidity HIGH (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="humidityHigh"
+                        value="80"
+                        min="0"
+                        max="100"
+                        step="1"
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <div class="panel-heading">
+                <h3>Email Recipient</h3>
+                <span class="settings-icon">📧</span>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="recipientEmail">
+                    Recipient Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="recipientEmail"
+                    placeholder="Enter email address for alerts"
+                >
+
+                <small>
+                    This is the email address that will receive
+                    temperature, humidity, and motion notifications.
+                </small>
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <div class="notification-options">
+
+                <div class="notification-option">
+                    <div>
+                        <h4>Email Notifications</h4>
+                        <p>Enable or disable all email alerts.</p>
+                    </div>
+
+                    <label class="switch">
+                        <input
+                            type="checkbox"
+                            id="emailEnabled"
+                            checked
+                        >
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="notification-option">
+                    <div>
+                        <h4>Motion Email Notifications</h4>
+                        <p>
+                            Receive an email when the PIR sensor
+                            detects movement.
+                        </p>
+                    </div>
+
+                    <label class="switch">
+                        <input
+                            type="checkbox"
+                            id="motionEmailEnabled"
+                            checked
+                        >
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+            </div>
+
+
+            <div class="settings-actions">
+                <button class="primary-btn" id="saveSettingsBtn">
+                    SAVE SETTINGS
+                </button>
+
+                <button class="secondary-btn" id="resetSettingsBtn">
+                    RESTORE DEFAULTS
+                </button>
+            </div>
+
+            <p id="settingsMessage" class="settings-message">
+                Default settings are ready.
+            </p>
+
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="footer">
+    <h3>GLORY MONITOR</h3>
+    <p>ESP32 Sensor Monitoring System | Activity 8</p>
+    <p>Temperature • Humidity • Motion • Email Notifications</p>
+</footer>
+
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
