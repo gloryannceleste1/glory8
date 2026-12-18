@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Glory ESP32 WiFi Setup</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background:
+                radial-gradient(circle at top left, #43205a, transparent 45%),
+                radial-gradient(circle at bottom right, #551b42, transparent 45%),
+                #100817;
+            color: #fff7fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px 28px;
+            background: rgba(36, 19, 46, .95);
+            border: 1px solid rgba(255, 120, 190, .3);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, .35);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ff4fa3;
+            font-size: 27px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c2a9c7;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff8ac7;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 120, 190, .3);
+            border-radius: 9px;
+            background: #100817;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff4fa3;
+            box-shadow: 0 0 0 3px rgba(255, 79, 163, .12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(100deg, #ff4fa3, #a855f7);
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: .9;
+        }
+
+        .note {
+            margin-top: 20px;
+            color: #c2a9c7;
+            text-align: center;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">📡</div>
+
+        <h1>GLORY ESP</h1>
+
+        <p class="subtitle">
+            ESP32 WiFi Configuration
+        </p>
+
+        <form action="/save" method="POST">
+
+            <label for="ssid">WiFi Network Name (SSID)</label>
+
+            <input
+                type="text"
+                id="ssid"
+                name="ssid"
+                placeholder="Enter WiFi name"
+                required
+            >
+
+            <label for="pass">WiFi Password</label>
+
+            <input
+                type="password"
+                id="pass"
+                name="pass"
+                placeholder="Enter WiFi password"
+                required
+            >
+
+            <button type="submit">
+                SAVE WIFI SETTINGS
+            </button>
+
+        </form>
+
+        <p class="note">
+            Connect your ESP32 to a WiFi network to enable
+            Firebase monitoring and Gmail SMTP email alerts.
+        </p>
+
+    </div>
+
+</body>
+</html>
